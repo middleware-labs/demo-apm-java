@@ -1,0 +1,12 @@
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/Book.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/src/main/java/com/example/grpc/book/BookServer.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookIdOrBuilder.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/EmptyOrBuilder.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookListOrBuilder.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookList.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookId.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookOrBuilder.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/src/main/java/com/example/grpc/book/BookClient.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/Empty.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/java/com/example/grpc/book/BookServiceProto.java
+/home/naman/mw/apm/demo-apm-java/spring-boot/grpc/host-based/target/generated-sources/protobuf/grpc-java/com/example/grpc/book/BookServiceGrpc.java
