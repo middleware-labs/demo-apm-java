@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Check (Spring Boot)</title>
+  <script
+          src="https://cdnjs.middleware.io/browser/libs/0.0.1/middleware-rum.min.js"
+          type="text/javascript"
+  ></script>
+  <script>
+    if (window.Middleware) {
+      Middleware.track({
+        serviceName: "new-naman-frontend",
+        projectName: "naman-frontend",
+        accountKey: "evaddjfmazsdz8qip2cxva99muxv30wq6g6c",
+        target: "https://plo4e.middleware.io",
+        defaultAttributes: {
+          "app.version": "1.0.0",
+        },
+        tracePropagationTargets: [/localhost:3000/i],
+      });
+    }
+  </script>
+  <script>
+    function checkHealth() {
+      console.log("Sending request to /health");
+      fetch("http://localhost:3000/health")
+        .then((response) => {
+          console.log("Response received:", response);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.text();
+        })
+        .then((data) => {
+          console.log("Data received:", data);
+          alert("Health check response: " + data);
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          alert("Error: " + error.message);
+        });
+    }
+  </script>
+</head>
+<body>
+<h1>Health Check (Spring Boot)</h1>
+<button onclick="checkHealth()">Check Health</button>
+<div id="result"></div>
+</body>
+</html>

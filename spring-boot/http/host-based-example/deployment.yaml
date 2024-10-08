@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-apm-spring-http
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apm-spring-http
+  template:
+    metadata:
+      labels:
+        app: apm-spring-http
+    spec:
+      containers:
+      - name: hello-spring-app-container
+        image: naman47vyas/apmdemohttp:0.0.4 # Change image with you image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: MW_AGENT_SERVICE
+          value: mw-service.mw-agent-ns.svc.cluster.local
+
