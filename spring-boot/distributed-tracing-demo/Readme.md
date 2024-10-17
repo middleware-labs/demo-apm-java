@@ -14,7 +14,7 @@ The application showcases a chain of API calls across different services, allowi
 ## Architecture
 
 ```
-Frontend (HTML + RUM) -> Node.js App (3000) -> Node.js App (3001) ->
+Frontend (HTML + RUM) -> Spring boot App (3000) -> Node.js App (3001) ->
 Golang App (3002) -> Golang App (3003)
 ```
 
@@ -22,6 +22,7 @@ Each service is instrumented with Middleware APM to provide detailed tracing inf
 
 ## Prerequisites
 
+- Java (v17 or above)
 - Node.js (v14 or later)
 - Go (v1.16 or later)
 - npm
@@ -61,7 +62,7 @@ Each service is instrumented with Middleware APM to provide detailed tracing inf
 
    ```
    # Terminal 1
-   node app1.js
+   java -jar build/libs/demo-distributed-tracing-0.0.1-SNAPSHOT.jar
 
    # Terminal 2
    node app2.js
@@ -90,7 +91,7 @@ Each service is instrumented with Middleware APM to provide detailed tracing inf
 - Implements RUM for frontend monitoring
 - Makes a request to the first Node.js service
 
-### Node.js App 1 (app1.js)
+### Java app
 
 - Listens on port 3000
 - Forwards requests to Node.js App 2
@@ -112,19 +113,9 @@ Each service is instrumented with Middleware APM to provide detailed tracing inf
 - Uses Gin framework
 - Returns the final response
 
-## Makefile Commands
-
-- `make install`: Install dependencies
-- `make build`: Build Go applications
-- `make run`: Run all applications (may require separate terminals)
-- `make stop`: Stop all running applications (requires sudo)
-- `make clean`: Remove build artifacts
-- `make help`: Display help information
-
 ## Troubleshooting
 
 - If you encounter port conflicts, ensure no other applications are using ports 3000-3003.
-- For permission issues when running `make stop`, you may need to run it with `sudo`.
 
 ## Contributing
 
