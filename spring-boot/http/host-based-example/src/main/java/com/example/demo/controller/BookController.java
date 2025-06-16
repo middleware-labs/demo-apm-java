@@ -68,7 +68,9 @@ public class BookController {
     @GetMapping("/{id}/title")
     public ResponseEntity<String> getBookTitle(@PathVariable Long id) {
         Book book = bookRepository.findById(id);
-        // BUG: Will throw NPE if book is null
+        if (book == null) {
+            return new ResponseEntity<>("Book not found", HttpStatus.NOT_FOUND);
+        }
         String title = book.getTitle().toUpperCase();
         return new ResponseEntity<>(title, HttpStatus.OK);
     }
@@ -218,6 +220,4 @@ public class BookController {
     } 
     
 }
-
-
 
