@@ -68,9 +68,13 @@ public class BookController {
     @GetMapping("/{id}/title")
     public ResponseEntity<String> getBookTitle(@PathVariable Long id) {
         Book book = bookRepository.findById(id);
-        // BUG: Will throw NPE if book is null
-        String title = book.getTitle().toUpperCase();
-        return new ResponseEntity<>(title, HttpStatus.OK);
+        if (book != null) {
+            // BUG: Will throw NPE if book is null
+            String title = book.getTitle().toUpperCase();
+            return new ResponseEntity<>(title, HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
     // 2. Array Index Out of Bounds - tries to access random author character
@@ -218,6 +222,4 @@ public class BookController {
     } 
     
 }
-
-
 
